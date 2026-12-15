@@ -1,13 +1,13 @@
 class Solution:
     def sumDivisibleByK(self, nums: List[int], k: int) -> int:
-        freq = [0] * 101
+        freq = {}
         totalsum = 0
 
         for num in nums:
-            freq[num] += 1
+            freq[num] = freq.get(num, 0) + 1
 
-        for i in range(101):
-            if freq[i] % k == 0 and freq[i] > 0:
-                totalsum += i * freq[i]
+        for num, count in freq.items():
+            if count % k == 0:
+                totalsum += num * count
 
         return totalsum
