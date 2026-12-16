@@ -13,7 +13,7 @@ class Solution:
                 sec_max=i
             elif i>third_max:
                 third_max=i
-        if len(set(nums))<=2:
+        if third_max==float("-inf"):
             return f_max
         else:
             return third_max
