@@ -1,24 +1,17 @@
 class Solution:
     def subsets(self, nums: list[int]) -> list[list[int]]:
-        self.result = []
-        self.current = []
-
+        self.result=[]
+        self.curr=[]
         def backtracking(index):
-            if index == len(nums):
-                self.result.append(self.current.copy())
+            if index==len(nums):
+                self.result.append(self.curr.copy())
                 return
+            #choice:1 include the element
+            self.curr.append(nums[index])
+            backtracking(index+1)
+            self.curr.pop()
 
-            # Choice 1: Include the element
-            self.current.append(nums[index])
-            backtracking(index + 1)
-
-            # Undo the choice
-            self.current.pop()
-
-            # Choice 2: Exclude the element
-            backtracking(index + 1)
-
+            #choice :2 exclude the element
+            backtracking(index+1)
         backtracking(0)
-        return self.result
-
-        
+        return self.result   
