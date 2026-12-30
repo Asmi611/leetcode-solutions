@@ -1,10 +1,5 @@
 class Solution:
     def minMoves(self, nums: List[int]) -> int:
-        max_val = max(nums)
-        moves = 0
+        maxe=max(nums)
 
-        for i in nums:
-            if i != max_val:
-                moves += (max_val - i)
-
-        return moves
+        return maxe*len(nums)-sum(nums)
